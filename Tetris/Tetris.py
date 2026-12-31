@@ -118,13 +118,13 @@ def main():
         # Clear the screen
         screen.fill(BLACK)
 
-        # Draw the shape on the grid
-        draw_shape(screen, shape, row, col)
-
         # Draw the grid
         for r in range(GRID_HEIGHT):
             for c in range(GRID_WIDTH):
                 pygame.draw.rect(screen, grid[r][c], (c * BLOCK_SIZE, r * BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE))
+
+        # Draw the active shape after the grid so empty cells cannot cover it.
+        draw_shape(screen, shape, row, col)
 
         # Update the display
         pygame.display.update()
